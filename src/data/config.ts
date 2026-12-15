@@ -42,7 +42,8 @@ const config = {
     fr: "7 ans d'expérience en développement — à la recherche d'un stage de 3 à 6 mois à partir de janvier 2027.",
   } satisfies L,
   // Public URL (GitHub Pages). Change it if you move to your own domain.
-  site: "https://dale-bao.github.io/resume",
+  // set by the deploy workflow; root user site by default
+  site: process.env.NEXT_PUBLIC_SITE_URL || "https://dale-bao.github.io",
 
   // Contact address, stored in two parts so the full address never appears in the
   // page HTML; it is assembled in the browser only after "Contact me" is clicked.

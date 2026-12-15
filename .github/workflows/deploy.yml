@@ -29,12 +29,19 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # <user>.github.io repo -> served at the root; any other repo -> /<repo>/
+      - name: Work out base path
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${{ github.event.repository.name }}"
+          if [ "${repo,,}" = "${owner}.github.io" ]; then base=""; else base="/${repo}"; fi
+          echo "NEXT_PUBLIC_BASE_PATH=${base}" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SITE_URL=https://${owner}.github.io${base}" >> "$GITHUB_ENV"
+
       - name: Build static export
         run: pnpm build
         env:
           STATIC_EXPORT: "true"
-          # Project page lives at https://<user>.github.io/<repo>/
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
       # Stop Jekyll from hiding the _next/ folder
       - run: touch out/.nojekyll
