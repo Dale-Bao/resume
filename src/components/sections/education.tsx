@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { GraduationCap, Languages } from "lucide-react";
+import { ChevronRight, GraduationCap, Languages } from "lucide-react";
 import { EDUCATION, LANGUAGES, formatMonth } from "@/data/constants";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import { usePreloader } from "../preloader";
 import SectionWrapper from "../ui/section-wrapper";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeader } from "./section-header";
+import { ProgrammeDialog } from "../programme-dialog";
 
 const EducationSection = () => {
   const { lang, t } = useLang();
@@ -24,8 +25,8 @@ const EducationSection = () => {
           id="education"
           title={t({ en: "Education", fr: "Formation" })}
           desc={t({
-            en: "From a computer science degree in Hangzhou to a Master's in Grenoble.",
-            fr: "D'une licence en informatique à Hangzhou à un Master à Grenoble.",
+            en: "From a computer science degree in Hangzhou to a Master's in Grenoble. Click the Master to see its courses.",
+            fr: "D'une licence en informatique à Hangzhou à un Master à Grenoble. Cliquez sur le Master pour voir ses cours.",
           })}
           className="mb-12 md:mb-20 mt-0"
         />
@@ -51,7 +52,9 @@ const EducationSection = () => {
                 >
                   <GraduationCap className="size-3.5" />
                 </span>
-                <Card className="bg-card text-card-foreground border-border shadow-sm hover:border-primary/20 transition-colors duration-300">
+                {(() => {
+                const card = (
+                <Card className={cn("bg-card text-card-foreground border-border shadow-sm hover:border-primary/20 transition-colors duration-300", edu.programme && "hover:border-primary/40")}>
                   <CardHeader className="pb-4">
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-2 md:gap-4">
                       <div className="space-y-1">
@@ -71,8 +74,27 @@ const EducationSection = () => {
                         {formatMonth(edu.start, lang)} - {formatMonth(edu.end, lang)}
                       </span>
                     </div>
+                    {edu.programme && (
+                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                        {t({ en: "View courses & skills", fr: "Voir les cours et compétences" })}
+                        <ChevronRight className="size-4" />
+                      </span>
+                    )}
                   </CardHeader>
                 </Card>
+                );
+                return edu.programme ? (
+                  <ProgrammeDialog
+                    title={t({ en: "M1 MIAGE: programme", fr: "M1 MIAGE : programme" })}
+                    subtitle={`${t(edu.school)} · UFR IM²AG`}
+                    programme={edu.programme}
+                  >
+                    {card}
+                  </ProgrammeDialog>
+                ) : (
+                  card
+                );
+                })()}
               </motion.li>
             );
           })}

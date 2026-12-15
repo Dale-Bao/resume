@@ -18,8 +18,8 @@ function MainPage() {
       <main className={cn("bg-slate-100 dark:bg-transparent canvas-overlay-mode")}>
         <HeroSection />
         <SkillsSection />
-        <ExperienceSection />
         <EducationSection />
+        <ExperienceSection />
         <ProjectsSection />
         <ContactSection />
       </main>

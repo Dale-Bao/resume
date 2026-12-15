@@ -1,3 +1,4 @@
+import { M1_MIAGE, type Programme } from "./miage";
 import { asset } from "@/lib/asset";
 import type { Lang, L } from "@/lib/i18n";
 
@@ -387,6 +388,120 @@ export type Experience = {
   note?: L;
   description: L[];
   skills: SkillNames[];
+  /** Key projects delivered in this role. */
+  projects?: ExperienceProject[];
+};
+
+export type ExperienceProject = {
+  name: L;
+  role: L;
+  stack: string;
+  summary: L;
+  highlights: L[];
+};
+
+const PROJECT_DERIVATIVES: ExperienceProject = {
+  name: { en: "Financial derivatives trading platform", fr: "Plateforme de trading de produits dérivés" },
+  role: { en: "Back-end developer", fr: "Développeur back-end" },
+  stack: "Spring Boot · MySQL · Redis · MyBatis-Plus · Kafka · MQ · DDD",
+  summary: {
+    en: "Hedging platform that lets companies trade foreign-currency futures.",
+    fr: "Plateforme de couverture permettant aux entreprises de négocier des contrats à terme sur devises.",
+  },
+  highlights: [
+    {
+      en: "Built the platform architecture on a DDD layered structure; took part in requirements analysis, feasibility studies, technology selection and domain modelling.",
+      fr: "Construction de l'architecture de la plateforme selon une structure en couches DDD ; participation à l'analyse des besoins, aux études de faisabilité, au choix des technologies et à la modélisation du domaine.",
+    },
+    {
+      en: "Optimised the code to cut trade-request latency and speed up order matching, using Kafka for efficient trade processing.",
+      fr: "Optimisation du code pour réduire la latence des ordres et accélérer l'appariement, avec Kafka pour un traitement efficace des transactions.",
+    },
+    {
+      en: "Maintained the distributed architecture so load is shared across nodes, with real-time and accurate trade execution.",
+      fr: "Maintenance de l'architecture distribuée pour répartir la charge entre les nœuds, avec une exécution des transactions en temps réel et fiable.",
+    },
+    {
+      en: "Designed redundancy and failover so the platform recovers automatically when a node or service fails.",
+      fr: "Conception de mécanismes de redondance et de tolérance aux pannes pour un rétablissement automatique en cas de défaillance d'un nœud ou d'un service.",
+    },
+  ],
+};
+
+const PROJECT_EDU_PLATFORM: ExperienceProject = {
+  name: { en: "Xingwen smart education platform", fr: "Plateforme éducative Xingwen" },
+  role: { en: "Back-end developer & project manager", fr: "Développeur back-end & chef de projet" },
+  stack: "Vue · Spring Boot · MySQL · Redis · MyBatis-Plus · RocketMQ · XXL-Job",
+  summary: {
+    en: "Learning platform for students (B2C) and management platform for training organisations (B2B).",
+    fr: "Plateforme d'apprentissage pour les apprenants (B2C) et de gestion pour les organismes de formation (B2B).",
+  },
+  highlights: [
+    {
+      en: "Designed the whole database schema, developed the back end and built simple H5 pages.",
+      fr: "Conception de l'ensemble du schéma de base de données, développement du back-end et de pages H5 simples.",
+    },
+    {
+      en: "Learners follow paid courses through on-demand video, live streams and articles; developed the coupon module.",
+      fr: "Les apprenants suivent les cours payants en vidéo à la demande, en direct ou en format texte ; développement du module de coupons.",
+    },
+    {
+      en: "Developed the community module; the platform pays organisations automatically, deducting fees and taxes by rule, and lets them manage courses and reconcile accounts.",
+      fr: "Développement du module communautaire ; la plateforme reverse automatiquement les recettes aux organismes, déduction faite des frais et taxes, et leur permet de gérer leurs cours et de rapprocher leurs comptes.",
+    },
+  ],
+};
+
+const PROJECT_DB_ROUTER: ExperienceProject = {
+  name: { en: "DB-Router: database routing component", fr: "DB-Router : composant de routage de bases de données" },
+  role: { en: "Back-end developer", fr: "Développeur back-end" },
+  stack: "AOP · AbstractRoutingDataSource · MyBatis Plugin (StatementHandler) · hashing · ThreadLocal",
+  summary: {
+    en: "Routing component for sharded databases: database + table sharding, database-only or table-only, two-key routing, with pluggable monitoring, scanning and strategy rules. Validated with Strict Avalanche Criterion (SAC) tests for an even hash spread.",
+    fr: "Composant de routage pour bases partitionnées : partitionnement base + table, base seule ou table seule, routage sur deux champs, avec règles de supervision, d'analyse et de stratégie extensibles. Validé par des tests SAC (critère d'avalanche strict) pour garantir une bonne dispersion.",
+  },
+  highlights: [
+    {
+      en: "Designed the component's architecture, splitting responsibilities with design patterns.",
+      fr: "Conception de l'architecture du composant, en répartissant les responsabilités à l'aide de patrons de conception.",
+    },
+    {
+      en: "Compared square, division, multiplication, hash and Fibonacci hashing with avalanche tests, then implemented the best fit for routing.",
+      fr: "Comparaison des hachages par carré, division, multiplication, hachage classique et Fibonacci via des tests d'avalanche, puis implémentation de la méthode la plus adaptée.",
+    },
+    {
+      en: "Wrote a MyBatis plugin that rewrites table names in SQL at runtime, plus monitoring and logging of executed SQL for debugging.",
+      fr: "Développement d'un plugin MyBatis qui réécrit dynamiquement les noms de tables dans le SQL, avec supervision et journalisation des requêtes pour le débogage.",
+    },
+  ],
+};
+
+const PROJECT_LOTTERY: ExperienceProject = {
+  name: { en: "Lottery: marketing campaign microservice", fr: "Lottery : microservice de tirage au sort marketing" },
+  role: { en: "Back-end developer", fr: "Développeur back-end" },
+  stack: "Spring Boot · MyBatis · Dubbo · MQ · MySQL · XDB-Router · Elasticsearch · ZooKeeper",
+  summary: {
+    en: "Key microservice of the marketing platform, used to acquire, activate and retain users. DDD split it into domain services: rule engine, draw strategies, campaign mechanics and prize delivery.",
+    fr: "Microservice clé de la plateforme marketing, destiné à l'acquisition, l'activation et la fidélisation des utilisateurs. Le DDD l'a découpé en services de domaine : moteur de règles, stratégies de tirage, mécaniques de campagne et distribution des lots.",
+  },
+  highlights: [
+    {
+      en: "Set up the whole system architecture on a DDD layered structure.",
+      fr: "Mise en place de toute l'architecture du système selon une structure en couches DDD.",
+    },
+    {
+      en: "Combined factory, proxy, template, composite and strategy patterns for a system that is easy to maintain and extend.",
+      fr: "Combinaison des patrons fabrique, proxy, patron de méthode, composite et stratégie pour un système facile à maintenir et à faire évoluer.",
+    },
+    {
+      en: "Built a decentralised rule engine for user filtering (eligibility, audience, risk control, A/B testing), composable through logic extensions.",
+      fr: "Création d'un moteur de règles décentralisé pour le filtrage des utilisateurs (éligibilité, ciblage, contrôle des risques, tests A/B), composable par extensions.",
+    },
+    {
+      en: "For flash-sale peaks of 5,000–8,000 TPS, developed the XDB-Router Spring Boot starter: flexible sharding, Redis stock sharding and sliding stock blocks. Proven in several major sales and horizontally scalable.",
+      fr: "Pour des pics de ventes flash de 5 000 à 8 000 TPS, développement du starter Spring Boot XDB-Router : partitionnement flexible, partitionnement du stock dans Redis et blocs de stock glissants. Éprouvé lors de plusieurs grandes promotions et scalable horizontalement.",
+    },
+  ],
 };
 
 export const EXPERIENCE: Experience[] = [
@@ -437,6 +552,7 @@ export const EXPERIENCE: Experience[] = [
       SkillNames.REDIS,
       SkillNames.KAFKA,
     ],
+    projects: [PROJECT_DERIVATIVES],
   },
   {
     id: 3,
@@ -470,6 +586,7 @@ export const EXPERIENCE: Experience[] = [
       SkillNames.RABBITMQ,
       SkillNames.ELASTICSEARCH,
     ],
+    projects: [PROJECT_EDU_PLATFORM, PROJECT_LOTTERY, PROJECT_DB_ROUTER],
   },
   {
     id: 4,
@@ -497,6 +614,8 @@ export type Education = {
   degree: L;
   school: L;
   location: L;
+  /** Clickable: opens courses + skills. */
+  programme?: Programme;
 };
 
 export const EDUCATION: Education[] = [
@@ -510,6 +629,7 @@ export const EDUCATION: Education[] = [
     },
     school: { en: "Université Grenoble Alpes", fr: "Université Grenoble Alpes" },
     location: { en: "Grenoble, France", fr: "Grenoble, France" },
+    programme: M1_MIAGE,
   },
   {
     id: 2,

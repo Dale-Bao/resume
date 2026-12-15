@@ -7,6 +7,8 @@ import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { usePreloader } from "../preloader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronDown, FolderGit2 } from "lucide-react";
+import type { ExperienceProject } from "@/data/constants";
 
 const ExperienceSection = () => {
   const { t } = useLang();
@@ -126,6 +128,18 @@ const ExperienceCard = ({
             ))}
           </ul>
 
+          {experience.projects && experience.projects.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                <FolderGit2 className="size-4" />
+                {t({ en: "Key projects", fr: "Projets clés" })}
+              </div>
+              {experience.projects.map((project) => (
+                <ProjectDetails key={project.name.en} project={project} />
+              ))}
+            </div>
+          )}
+
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {
               const skill = SKILLS[skillName as SkillNames];
@@ -149,6 +163,31 @@ const ExperienceCard = ({
         </CardContent>
       </Card>
     </motion.div>
+  );
+};
+
+/** Collapsed: name + role; open: summary, stack, highlights. */
+const ProjectDetails = ({ project }: { project: ExperienceProject }) => {
+  const { t } = useLang();
+  return (
+    <details className="group/project rounded-lg border border-border bg-secondary/20 open:bg-secondary/30 transition-colors">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+        <div className="min-w-0">
+          <div className="font-medium text-foreground">{t(project.name)}</div>
+          <div className="text-xs text-muted-foreground">{t(project.role)}</div>
+        </div>
+        <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open/project:rotate-180" />
+      </summary>
+      <div className="space-y-3 border-t border-border px-4 py-3 text-sm">
+        <p className="text-muted-foreground leading-relaxed">{t(project.summary)}</p>
+        <p className="font-mono text-xs text-muted-foreground/90">{project.stack}</p>
+        <ul className="list-disc ml-4 space-y-1.5 text-muted-foreground leading-relaxed">
+          {project.highlights.map((h) => (
+            <li key={h.en}>{t(h)}</li>
+          ))}
+        </ul>
+      </div>
+    </details>
   );
 };
 
