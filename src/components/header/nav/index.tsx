@@ -24,6 +24,7 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
     index: 0,
   });
 
+  const thumbnail = links[selectedLink.index]?.thumbnail;
   return (
     <motion.div
       variants={height}
@@ -44,10 +45,12 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
             setIsActive={setIsActive}
           />
         </div>
-        <Image
-          src={links[selectedLink.index].thumbnail}
-          isActive={selectedLink.isActive}
-        />
+        {thumbnail && (
+          <Image
+            src={thumbnail}
+            isActive={selectedLink.isActive}
+          />
+        )}
       </div>
       {/* Subtle reduced-motion control, tucked into the bottom-right of the menu.
           Stop propagation so toggling motion doesn't also close the menu. */}

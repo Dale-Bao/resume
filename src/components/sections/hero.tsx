@@ -2,7 +2,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import ContactReveal from "../contact-reveal";
+import { File } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -11,8 +12,11 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
-import { config } from "@/data/config";
+import { SiGithub, SiLinkedin } from "react-icons/si";
+import { config, socialLinks } from "@/data/config";
+import { useLang } from "@/lib/i18n";
+
+const SOCIAL_ICONS = { github: SiGithub, linkedin: SiLinkedin } as const;
 
 import SectionWrapper from "../ui/section-wrapper";
 
@@ -29,6 +33,7 @@ const Box = ({ animate, delay, children }: { animate: boolean; delay: number; ch
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
+  const { t } = useLang();
 
   return (
     <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
@@ -50,7 +55,7 @@ const HeroSection = () => {
                     "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                   )}
                 >
-                  Hi, I am
+                  {t({ en: "Hi, I am", fr: "Bonjour, je suis" })}
                   <br className="md:hidden" />
                 </p>
               </Blur>
@@ -65,16 +70,19 @@ const HeroSection = () => {
                         "cursor-default text-edge-outline font-display "
                       )}
                     >
-                      {config.author.split(" ")[0]}
+                      {t(config.name).split(" ")[0]}
                       <br className="md:block hiidden" />
-                      {config.author.split(" ")[1]}
+                      {t(config.name).split(" ")[1]}
                     </h1>
                   </TooltipTrigger>
                   <TooltipContent
                     side="top"
                     className="dark:bg-white dark:text-black"
                   >
-                    theres something waiting for you in devtools
+                    {t({
+                      en: "there's something waiting for you in devtools",
+                      fr: "quelque chose vous attend dans les devtools",
+                    })}
                   </TooltipContent>
                 </Tooltip>
               </Blur>
@@ -86,68 +94,51 @@ const HeroSection = () => {
                     "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                   )}
                 >
-                  {config.tagline}
+                  {t(config.tagline)}
+                </p>
+              </Blur>
+              <Blur animate={!isLoading} delay={1.4}>
+                <p
+                  className={cn(
+                    "md:self-start mt-3 max-w-md text-sm sm:text-base text-slate-500 dark:text-zinc-400",
+                    "cursor-default"
+                  )}
+                >
+                  {t(config.subtitle)}
                 </p>
               </Blur>
             </div>
             <div className="mt-8 flex flex-col gap-3 w-fit">
-              <Link
-                href={
-                  "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
-                }
-                target="_blank"
-                className="flex-1"
-              >
-                <Box animate={!isLoading} delay={2}>
-                  <Button className="flex items-center gap-2 w-full">
-                    <File size={24} />
-                    <p>Resume</p>
-                  </Button>
-                </Box>
-              </Link>
+              {config.resumePdf && (
+                <Link href="/resume" className="flex-1">
+                  <Box animate={!isLoading} delay={2}>
+                    <Button className="flex items-center gap-2 w-full">
+                      <File size={24} />
+                      <p>{t({ en: "Resume", fr: "CV" })}</p>
+                    </Button>
+                  </Box>
+                </Link>
+              )}
               <div className="md:self-start flex gap-3">
-                <Tooltip delayDuration={300}>
-                  <TooltipTrigger asChild>
-                    <Link href={"#contact"}>
-                      <Button
-                        variant={"outline"}
-                        className="block w-full overflow-hidden"
-                      >
-                        Hire Me
-                      </Button>
-                    </Link>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">
-                    <p>pls 🥹 🙏</p>
-                  </TooltipContent>
-                </Tooltip>
+                {/* reveals the e-mail address on click */}
+                <ContactReveal />
                 <div className="flex items-center h-full gap-2">
-                  <Link
-                    href={config.social.twitter}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiX size={24} />
-                    </Button>
-                  </Link>
-                  <Link
-                    href={config.social.github}
-                    target="_blank"
-                    className="cursor-can-hover"
-                  >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
-                    </Button>
-                  </Link>
-                  <Link
-                    href={config.social.linkedin}
-                    target="_blank"
-                    className="cursor-can-hover"
-                  >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
-                    </Button>
-                  </Link>
+                  {socialLinks().map(([name, href]) => {
+                    const Icon = SOCIAL_ICONS[name];
+                    return (
+                      <Link
+                        key={name}
+                        href={href}
+                        target="_blank"
+                        aria-label={name}
+                        className="cursor-can-hover"
+                      >
+                        <Button variant={"outline"}>
+                          <Icon size={24} />
+                        </Button>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </div>

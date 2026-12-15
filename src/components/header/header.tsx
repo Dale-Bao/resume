@@ -12,6 +12,8 @@ import { Button } from "../ui/button";
 import { config } from "@/data/config";
 import OnlineUsers from "../realtime/online-users";
 import { GameTrigger } from "../game/game-trigger";
+import LanguageToggle from "../language-toggle";
+import { useLang } from "@/lib/i18n";
 
 interface HeaderProps {
   loader?: boolean;
@@ -22,6 +24,7 @@ interface HeaderProps {
 const Header = ({ loader, githubStars }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const isHome = usePathname() === "/";
+  const { lang } = useLang();
   return (
     <motion.header
       className={cn(
@@ -54,7 +57,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
       <div className={cn(styles.bar, "flex items-center justify-between")}>
         <Link href="/" className="flex items-center justify-center">
           <Button variant={"link"} className="text-md">
-            {config.author}
+            {lang === "fr" ? config.name.fr : config.name.en}
           </Button>
         </Link>
 
@@ -66,6 +69,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
           </div>
         )}
         {githubStars}
+        <LanguageToggle className="mr-4" />
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
@@ -84,7 +88,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
               Menu
             </motion.p>
             <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
+              {lang === "fr" ? "Fermer" : "Close"}
             </motion.p>
           </div>
           <div

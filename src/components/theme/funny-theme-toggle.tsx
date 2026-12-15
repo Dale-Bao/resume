@@ -8,6 +8,12 @@ import { cn } from "@/lib/utils";
 import { useToast } from "../ui/use-toast";
 import { themeDisclaimers } from "@/data/constants";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { useLang } from "@/lib/i18n";
+
+// false during SSR and hydration, true afterwards
+const subscribeNoop = () => () => {};
+const useMounted = () =>
+  React.useSyncExternalStore(subscribeNoop, () => true, () => false);
 
 export default function FunnyThemeToggle({
   className,
@@ -15,6 +21,10 @@ export default function FunnyThemeToggle({
   className?: string;
 }) {
   const { setTheme, theme } = useTheme();
+  const { t } = useLang();
+  // The server can't know the stored theme, so the first render always uses the
+  // dark-mode markup; switch to the real theme only after hydration.
+  const isLight = useMounted() && theme === "light";
   const [counter, setCounter] = React.useState({ dark: 0, light: 0 });
   const { toast } = useToast();
   const ref = React.useRef<HTMLButtonElement>(null);
@@ -78,7 +88,7 @@ export default function FunnyThemeToggle({
 
   return (
     <>
-      {theme === "light" ? (
+      {isLight ? (
         <Button
           variant="outline"
           size="icon"
@@ -87,7 +97,7 @@ export default function FunnyThemeToggle({
         >
           <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0 pointer-events-none" />
           <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all duration-500 dark:rotate-0 dark:scale-100 pointer-events-none" />
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">{t({ en: "Toggle theme", fr: "Changer de thème" })}</span>
         </Button>
       ) : (
         <Popover>
@@ -99,15 +109,15 @@ export default function FunnyThemeToggle({
             >
               <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all duration-500 dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
+              <span className="sr-only">{t({ en: "Toggle theme", fr: "Changer de thème" })}</span>
             </Button>
           </PopoverTrigger>
           <PopoverContent className="z-[99999] flex flex-col items-center gap-2">
             {/* <p className="text-sm">these stunts are done by professional only</p> */}
             <p className="text-sm text-center">
-              {themeDisclaimers.light[counter.light]}
+              {themeDisclaimers.light[counter.light % themeDisclaimers.light.length]}
             </p>
-            <Button onClick={goLight}>Go Light</Button>
+            <Button onClick={goLight}>{t({ en: "Go Light", fr: "Passer en mode clair" })}</Button>
           </PopoverContent>
         </Popover>
       )}

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
+import { useLang } from "@/lib/i18n";
 
 interface SelectedLink {
   isActive: boolean;
@@ -27,6 +28,7 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const params = useParams();
+  const { t } = useLang();
   const [currentHref, setCurrentHref] = useState("/");
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -82,7 +84,7 @@ export default function Body({
                   : "closed"
               }
             >
-              {getChars(title)}
+              {getChars(t(title))}
             </motion.p>
           </Link>
         );

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
-import { config } from "@/data/config";
+import { config, socialLinks } from "@/data/config";
 
 import Script from "next/script";
 import SiteFrame from "@/components/site-frame";
-import GitHubStars from "@/components/header/github-stars";
 import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { UMAMI_SRC } from "@/lib/umami";
@@ -40,9 +39,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
+        width: 1200,
+        height: 630,
+        alt: `${config.author} — portfolio`,
       },
     ],
     type: "website",
@@ -64,14 +63,17 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: config.author,
+  // French first name and legal name, so all three find the same person
+  alternateName: [config.name.fr, "Yungao BAO"],
   url: config.site,
-  description: config.tagline,
-  sameAs: [
-    config.social.github,
-    config.social.linkedin,
-    config.social.twitter,
-    config.social.instagram,
+  description: config.tagline.en,
+  jobTitle: "Back-end Engineer",
+  alumniOf: [
+    "Université Grenoble Alpes",
+    "Université de Lorraine",
+    "Zhejiang University of Science and Technology",
   ],
+  sameAs: socialLinks().map(([, href]) => href),
 };
 
 export default function RootLayout({
@@ -90,7 +92,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -105,7 +106,7 @@ export default function RootLayout({
       </head>
       <body>
         <Providers>
-          <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
+          <SiteFrame>
             {children}
           </SiteFrame>
         </Providers>

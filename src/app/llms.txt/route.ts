@@ -1,32 +1,34 @@
-import { config } from "@/data/config";
-import { EXPERIENCE } from "@/data/constants";
+import { config, socialLinks } from "@/data/config";
+import { EDUCATION, EXPERIENCE, formatMonth } from "@/data/constants";
 import projects from "@/data/projects";
-import { getBlogPosts } from "@/lib/mdx";
+
+// generated once at build time (needed for the static GitHub Pages export)
+export const dynamic = "force-static";
 
 export function GET() {
   const projectLines = projects.map((p) => {
     const source = p.github ? ` (source: ${p.github})` : "";
-    return `- [${p.title}](${p.live}): ${p.category}${source}`;
+    return `- ${p.title}: ${p.category.en}, ${p.period.en}${source}`;
   });
 
   const experience = EXPERIENCE.flatMap((e) => [
-    `### ${e.title}, ${e.company}`,
-    e.periods.map((p) => `${p.start} - ${p.end}`).join(", "),
+    `### ${e.title.en}, ${e.company} (${e.location.en})`,
+    e.periods.map((p) => `${formatMonth(p.start, "en")} - ${formatMonth(p.end, "en")}`).join(", "),
     "",
-    ...e.description.map((d) => `- ${d}`),
+    ...e.description.map((d) => `- ${d.en}`),
     "",
   ]);
 
-  const posts = getBlogPosts().map(
-    (post) => `- [${post.metadata.title}](${config.site}/blogs/${post.slug})`
+  const education = EDUCATION.map(
+    (e) => `- ${e.degree.en}, ${e.school.en} (${formatMonth(e.start, "en")} - ${formatMonth(e.end, "en")})`
   );
 
   const body = [
-    `# ${config.author}`,
+    `# ${config.author} (${config.name.fr} in French)`,
     "",
-    `> ${config.tagline}`,
+    `> ${config.tagline.en}. ${config.subtitle.en}`,
     "",
-    `Site: ${config.site}`,
+    `Site: ${config.site} (English / Français)`,
     "",
     "## Projects",
     "",
@@ -35,20 +37,14 @@ export function GET() {
     "## Experience",
     "",
     ...experience,
-    "## Writing",
+    "## Education",
     "",
-    `- [Blog](${config.site}/blogs)`,
-    ...posts,
-    `- [Resume](${config.site}/resume)`,
+    ...education,
     "",
     "## Contact",
     "",
-    `- Email: ${config.email.replace("@", "(at)")}`,
-    `- Contact form: ${config.site}/#contact`,
-    `- GitHub: ${config.social.github}`,
-    `- LinkedIn: ${config.social.linkedin}`,
-    `- X: ${config.social.twitter}`,
-    `- Instagram: ${config.social.instagram}`,
+    `- Email: shown on request at ${config.site}/#contact`,
+    ...socialLinks().map(([name, href]) => `- ${name === "github" ? "GitHub" : "LinkedIn"}: ${href}`),
     "",
   ].join("\n");
 

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import headingMetrics from "./heading-metrics.json";
 import { addCounterModel, type CounterModel } from "./counter-model";
 import { createKeyWell } from "./key-well";
@@ -48,9 +49,13 @@ const KIT = {
   cutX: 3.189, cutZ: 2.053, halfW: 3.67448, halfD: 2.57744,
 };
 
-export const KEYBOARD_MODEL_URL = "/assets/keyboard/keycaps.glb";
+export const KEYBOARD_MODEL_URL = asset("/assets/keyboard/keycaps.glb");
 
-export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 6): KeyboardScene {
+export function createKeyboardScene(
+  skills: readonly KeyboardSkill[],
+  columns = 6,
+  prompt: { title: string; hint: string } = { title: "Explore my skills", hint: "Hover, tap, or press a key" },
+): KeyboardScene {
   if (!skills.length || skills.length > 96) throw new RangeError("Choose between 1 and 96 keyboard skills");
   if (!Number.isInteger(columns) || columns < 1 || columns > 12) throw new RangeError("Keyboard columns must be between 1 and 12");
   if (new Set(skills.map((s) => s.name)).size !== skills.length) throw new Error("Keyboard skill names must be unique");
@@ -145,7 +150,7 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
       visible: true, castShadow: false, receiveShadow: false, children: [] }, id);
     return id;
   };
-  const defaultLabelId = label("Explore my skills", "Hover, tap, or press a key");
+  const defaultLabelId = label(prompt.title, prompt.hint);
   doc.nodes[defaultLabelId].visible = true;
   const keys = skills.map((skill, index): KeyboardKey => {
     // separate groups let placement, motion, and presses compose
@@ -184,7 +189,7 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
   doc.nodes[catId].transform.rotation = [-141.199253, -1.535221, -167.469916].map((angle) => angle * Math.PI / 180) as Vec3;
   doc.nodes[catId].visible = false;
   const catAssetId = newId("as");
-  doc.assets[catAssetId] = { id: catAssetId, kind: "glb", name: "/assets/keyboard/bongo-frames.glb",
+  doc.assets[catAssetId] = { id: catAssetId, kind: "glb", name: asset("/assets/keyboard/bongo-frames.glb"),
     hash: "2a16506ae6e6b571fc02a73e6822345a73e15de05a5a13b86a391fafd94fa908", size: 28292 };
   const frameIds = [0, 1].map((frame) => add({
     id: newId("nd"), name: `Bongo frame ${frame + 1}`, type: "model", assetId: catAssetId, path: String(frame),

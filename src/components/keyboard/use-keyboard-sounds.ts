@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useCallback, useEffect, useRef } from "react";
 
 export function useKeyboardSounds() {
@@ -16,7 +17,7 @@ export function useKeyboardSounds() {
     window.addEventListener("pointerdown", unlock, true);
     window.addEventListener("keydown", unlock, true);
     void Promise.all((["press", "release"] as const).map(async (name) => {
-      const response = await fetch(`/assets/keycap-sounds/${name}.mp3`, { signal: controller.signal });
+      const response = await fetch(asset(`/assets/keycap-sounds/${name}.mp3`), { signal: controller.signal });
       if (!response.ok) throw new Error(`Keyboard sound: HTTP ${response.status}`);
       const buffer = await context.decodeAudioData(await response.arrayBuffer());
       if (!controller.signal.aborted) state.buffers[name] = buffer;

@@ -1,6 +1,8 @@
+import type { L } from "@/lib/i18n";
+
 export interface Link {
-  title: string;
+  title: L;
   href: string;
-  thumbnail: string;
+  thumbnail?: string;
   target?: string;
 }

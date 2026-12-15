@@ -6,11 +6,12 @@ import { motion } from "motion/react";
 import { Download, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
+import { config } from "@/data/config";
+import { useLang } from "@/lib/i18n";
 
-// Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
-const RESUME_PATH = "/Naresh_Khatri_Resume.pdf";
-
-export default function ResumeView() {
+// src = config.resumePdf, a file in /public
+export default function ResumeView({ src: RESUME_PATH }: { src: string }) {
+  const { t } = useLang();
   return (
     <div className="flex min-h-screen flex-col font-sans">
       {/* Hide the global nav on mobile, only while this page is mounted */}
@@ -34,7 +35,7 @@ export default function ResumeView() {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to portfolio
+            {t({ en: "Back to portfolio", fr: "Retour au portfolio" })}
           </Link>
           <Button>
             <a
@@ -43,7 +44,7 @@ export default function ResumeView() {
               className="flex gap-2 text-sm transition-colors hover:text-foreground"
             >
               <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-              Download PDF
+              {t({ en: "Download PDF", fr: "Télécharger le PDF" })}
             </a>
           </Button>
         </motion.div>
@@ -60,7 +61,7 @@ export default function ResumeView() {
         >
           <ResumeDoodle
             src={`${RESUME_PATH}#toolbar=0&navpanes=0&view=FitH`}
-            title="Naresh Khatri — Résumé"
+            title={`${t(config.name)} — ${t({ en: "Résumé", fr: "CV" })}`}
           />
         </motion.div>
       </div>

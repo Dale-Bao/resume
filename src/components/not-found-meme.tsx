@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
@@ -46,7 +47,7 @@ export default function NotFoundMeme() {
       <div className="relative aspect-[2/1] w-full bg-black" aria-busy={!meme}>
         {meme && (
           <Image
-            src={`/assets/404/${meme.name}${playing ? "" : "-still"}.gif`}
+            src={asset(`/assets/404/${meme.name}${playing ? "" : "-still"}.gif`)}
             alt={meme.alt}
             fill
             unoptimized

@@ -13,6 +13,16 @@ import { useAdaptiveGraphics } from "./use-adaptive-graphics";
 import { useKeyboardCounts } from "./use-keyboard-counts";
 import { keyWear } from "./wear";
 import { createCounterMotion } from "./counter-motion";
+import { useLang, type L } from "@/lib/i18n";
+import { installRuntimeFontPath } from "@/lib/runtime-font-path";
+
+// before the runtime loads its font (see runtime-font-path.ts)
+installRuntimeFontPath();
+
+const KEYBOARD_PROMPT = {
+  title: { en: "Explore my skills", fr: "Découvrez mes compétences" },
+  hint: { en: "Hover, tap, or press a key", fr: "Survolez, touchez ou appuyez sur une touche" },
+} satisfies Record<string, L>;
 
 const SceneCanvas = memo(ChibiScene);
 const SCENE_STYLE: CSSProperties = {
@@ -33,9 +43,18 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
+  const { lang, t } = useLang();
+  const prompt = useMemo(() => ({ title: t(KEYBOARD_PROMPT.title), hint: t(KEYBOARD_PROMPT.hint) }), [t]);
+  // labels are baked into the scene document, so a language switch rebuilds it
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
-    ...skill, icon: skill.keyboardIcon ?? skill.icon,
-  }))), []);
+    ...skill, shortDescription: skill.shortDescription[lang], icon: skill.keyboardIcon ?? skill.icon,
+  })), 6, prompt), [lang, prompt]);
+  useEffect(() => {
+    // label / key ids belong to the previous scene document
+    visibleLabel.current = null;
+    heldKeys.current = [];
+    setSelected(null);
+  }, [scene]);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
@@ -191,9 +210,9 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
           <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
           <div aria-live="polite" className="sr-only">
-            <p className="text-xl font-semibold">{selected?.label ?? "Explore my skills"}</p>
+            <p className="text-xl font-semibold">{selected?.label ?? prompt.title}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {selected?.shortDescription ?? "Hover, tap, or press a key"}
+              {selected?.shortDescription ?? prompt.hint}
             </p>
           </div>
           <a

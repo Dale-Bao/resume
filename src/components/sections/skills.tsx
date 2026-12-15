@@ -8,6 +8,7 @@ import { SKILLS } from "@/data/constants";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 import { cn } from "@/lib/utils";
 import { useSceneStatus } from "@/lib/scene-health";
+import { useLang } from "@/lib/i18n";
 
 /**
  * Skills are visible HTML until the keyboard scene is ready, and remain
@@ -17,6 +18,7 @@ import { useSceneStatus } from "@/lib/scene-health";
 const SkillsSection = () => {
   const { disable3D, ready } = usePerfProfile();
   const sceneStatus = useSceneStatus();
+  const { t } = useLang();
   const showGrid = !ready || disable3D || sceneStatus !== "ready";
 
   useEffect(() => {
@@ -33,8 +35,10 @@ const SkillsSection = () => {
     >
       <SectionHeader
         id="skills"
-        title="Tech Stack"
-        desc={showGrid ? "Tools I build with" : "(hint: press a key)"}
+        title={t({ en: "Tech Stack", fr: "Compétences techniques" })}
+        desc={showGrid
+          ? t({ en: "Tools I build with", fr: "Les outils avec lesquels je travaille" })
+          : t({ en: "(hint: press a key)", fr: "(astuce : appuyez sur une touche)" })}
         className={showGrid ? "static mb-14" : undefined}
       />
       <ul className={showGrid ? "mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5" : "sr-only"}>
@@ -72,6 +76,7 @@ const SkillsSection = () => {
             <span className="relative text-center text-xs font-medium text-foreground/80 transition-colors group-hover:text-foreground md:text-sm">
               {skill.label}
             </span>
+            <span className="sr-only">{t(skill.shortDescription)}</span>
           </li>
         ))}
       </ul>

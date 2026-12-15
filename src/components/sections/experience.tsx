@@ -1,4 +1,5 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+import { EXPERIENCE, formatMonth, SkillNames, SKILLS } from "@/data/constants";
+import { useLang } from "@/lib/i18n";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -8,15 +9,20 @@ import { usePreloader } from "../preloader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const ExperienceSection = () => {
+  const { t } = useLang();
   return (
     <SectionWrapper
+      id="experience"
       className="flex flex-col items-center justify-center min-h-[120vh] py-20"
     >
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
-          title="Experience"
-          desc="My professional journey."
+          title={t({ en: "Experience", fr: "Expérience" })}
+          desc={t({
+            en: "7 years building banking, finance and marketing systems.",
+            fr: "7 ans de conception de systèmes bancaires, financiers et marketing.",
+          })}
           className="mb-12 md:mb-20 mt-0"
         />
 
@@ -43,6 +49,7 @@ const ExperienceCard = ({
   index: number;
 }) => {
   const { isLoading } = usePreloader();
+  const { lang, t } = useLang();
   return (
     // under preloader: no hidden start style so server html shows the text; remount -> reveal as before
     <motion.div
@@ -67,18 +74,23 @@ const ExperienceCard = ({
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1">
               <CardTitle className="text-xl font-bold tracking-tight">
-                {experience.title}
+                {t(experience.title)}
               </CardTitle>
               <div className="text-base font-medium text-muted-foreground">
-                {experience.company}
+                {experience.company} · {t(experience.location)}
               </div>
+              {experience.note && (
+                <div className="text-sm italic text-muted-foreground/80">
+                  {t(experience.note)}
+                </div>
+              )}
             </div>
             <ol className="relative flex flex-col gap-2.5 md:items-end">
               {experience.periods.length > 1 && (
                 <span className="absolute left-[3.5px] md:left-auto md:right-[3.5px] top-2 bottom-2 w-px bg-border" />
               )}
               {experience.periods.map((p, i) => {
-                const active = p.end === "Present";
+                const active = p.end === "present";
                 return (
                   <li
                     key={i}
@@ -100,7 +112,7 @@ const ExperienceCard = ({
                         )}
                       />
                     </span>
-                    {p.start} - {p.end}
+                    {formatMonth(p.start, lang)} - {formatMonth(p.end, lang)}
                   </li>
                 );
               })}
@@ -110,7 +122,7 @@ const ExperienceCard = ({
         <CardContent className="space-y-6">
           <ul className="list-disc list-outside ml-4 space-y-2 text-base text-muted-foreground leading-relaxed">
             {experience.description.map((point, i) => (
-              <li key={i}>{point}</li>
+              <li key={i}>{t(point)}</li>
             ))}
           </ul>
 

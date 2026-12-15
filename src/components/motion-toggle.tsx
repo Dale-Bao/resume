@@ -3,6 +3,7 @@
 import { Zap, ZapOff } from "lucide-react";
 import { setMotionPreference, usePerfProfile } from "@/hooks/use-perf-profile";
 import { Button } from "./ui/button";
+import { useLang } from "@/lib/i18n";
 
 /**
  * Menu control to toggle reduced motion. Flips the effective motion state to an
@@ -15,19 +16,24 @@ export default function MotionToggle({ className }: { className?: string }) {
   // Until client detection runs, render the stable "motion on" state to match SSR.
   const motionOn = ready ? !reducedMotion : true;
   const Icon = motionOn ? Zap : ZapOff;
+  const { t } = useLang();
 
   return (
     <Button
       onClick={() => setMotionPreference(reducedMotion ? "on" : "off")}
       aria-pressed={reducedMotion}
-      aria-label={motionOn ? "Reduce motion and disable 3D" : "Enable motion and 3D"}
+      aria-label={motionOn
+        ? t({ en: "Reduce motion and disable 3D", fr: "Réduire les animations et désactiver la 3D" })
+        : t({ en: "Enable motion and 3D", fr: "Activer les animations et la 3D" })}
       className={'bg-transparent gap-2 flex text-muted group hover:bg-transparent border-2 text-xs'}
       size={'sm'}
     >
       <Icon className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
       <span className="flex flex-col leading-tight">
         <span className="text-xs font-medium text-foreground/70 transition-colors group-hover:text-foreground">
-          {motionOn ? "Reduce motion" : "Enable motion"}
+          {motionOn
+            ? t({ en: "Reduce motion", fr: "Réduire les animations" })
+            : t({ en: "Enable motion", fr: "Activer les animations" })}
         </span>
         {/* <span className="text-[11px] text-muted-foreground/70"> */}
         {/* {motionOn ? "Turn off 3D & animations" : "Turn on 3D & animations"} */}

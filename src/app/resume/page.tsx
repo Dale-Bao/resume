@@ -1,11 +1,14 @@
+import { notFound } from "next/navigation";
+import { config } from "@/data/config";
 import ResumeView from "./resume-view";
 
 export const metadata = {
-  title: "Résumé | Naresh Khatri",
-  description:
-    "Résumé of Naresh Khatri — Senior Full-Stack Engineer. View online or download the PDF.",
+  title: `Résumé | ${config.author}`,
+  description: `Résumé of ${config.author} — Java back-end engineer and Master MIAGE student. View online or download the PDF.`,
 };
 
 export default function ResumePage() {
-  return <ResumeView />;
+  // no PDF configured -> no page (see config.resumePdf)
+  if (!config.resumePdf) notFound();
+  return <ResumeView src={config.resumePdf} />;
 }

@@ -4,6 +4,7 @@ import * as React from "react";
 import { X } from "lucide-react";
 import { Button } from "./ui/button";
 import { enableMotion, usePerfProfile } from "@/hooks/use-perf-profile";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const DISMISS_KEY = "portfolio:motion-nudge-dismissed";
@@ -16,6 +17,7 @@ const DISMISS_KEY = "portfolio:motion-nudge-dismissed";
  * low-end hardware, where enabling wouldn't bring the scene back).
  */
 export default function MotionNudge() {
+  const { t } = useLang();
   const { ready, rawReducedMotion, motionEnabled, lowEnd } = usePerfProfile();
   const [dismissed, setDismissed] = React.useState(true);
 
@@ -51,24 +53,26 @@ export default function MotionNudge() {
     >
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label={t({ en: "Dismiss", fr: "Fermer" })}
         className="absolute right-2 top-2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
       >
         <X className="size-4" />
       </button>
       <p className="pr-6 text-sm font-medium text-foreground">
-        Reduced motion is on
+        {t({ en: "Reduced motion is on", fr: "Animations réduites activées" })}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        The interactive 3D scene and animations are turned off. Want the full
-        experience?
+        {t({
+          en: "The interactive 3D scene and animations are turned off. Want the full experience?",
+          fr: "La scène 3D interactive et les animations sont désactivées. Voulez-vous l’expérience complète ?",
+        })}
       </p>
       <div className="mt-3 flex gap-2">
         <Button size="sm" onClick={enableMotion}>
-          Enable 3D
+          {t({ en: "Enable 3D", fr: "Activer la 3D" })}
         </Button>
         <Button size="sm" variant="ghost" onClick={dismiss}>
-          No thanks
+          {t({ en: "No thanks", fr: "Non merci" })}
         </Button>
       </div>
     </div>

@@ -1,6 +1,7 @@
+import { asset } from "@/lib/asset";
 // kenney audio packs (cc0), mp3 for safari; game over keeps a synth melody on top
 
-const BASE = "/assets/game/sfx/";
+const BASE = asset("/assets/game/sfx/");
 const CLIPS = [
   "crunch",
   "punch",

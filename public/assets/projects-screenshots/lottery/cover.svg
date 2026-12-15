@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity="0.07"/></pattern></defs>
+<rect width="1200" height="800" fill="url(#g)"/><rect width="1200" height="800" fill="url(#p)"/>
+<text x="600" y="540" text-anchor="middle" font-size="380" fill="#fff" fill-opacity="0.2">★</text>
+<g transform="translate(70,70)"><rect width="133" height="58" rx="29" fill="#ffffff" fill-opacity="0.18"/><text x="66.5" y="39" text-anchor="middle" font-size="27" fill="#fff">Dubbo</text></g><g transform="translate(219,70)"><rect width="184" height="58" rx="29" fill="#ffffff" fill-opacity="0.18"/><text x="92" y="39" text-anchor="middle" font-size="27" fill="#fff">RabbitMQ</text></g><g transform="translate(419,70)"><rect width="133" height="58" rx="29" fill="#ffffff" fill-opacity="0.18"/><text x="66.5" y="39" text-anchor="middle" font-size="27" fill="#fff">Redis</text></g><g transform="translate(568,70)"><rect width="184" height="58" rx="29" fill="#ffffff" fill-opacity="0.18"/><text x="92" y="39" text-anchor="middle" font-size="27" fill="#fff">Sharding</text></g>
+</svg>

@@ -1,36 +1,38 @@
-// thoda zada ts ho gya idhar
+import { asset } from "@/lib/asset";
+import type { Lang, L } from "@/lib/i18n";
+
 // order = keycap layout, 6 per row
 export enum SkillNames {
+  JAVA = "java",
+  KOTLIN = "kotlin",
+  SPRING_BOOT = "springboot",
   JS = "js",
-  TS = "ts",
-  REACT = "react",
-  NEXTJS = "nextjs",
   VUE = "vue",
-  EXPO = "expo",
-  TAILWIND = "tailwind",
-  NODEJS = "nodejs",
-  EXPRESS = "express",
-  BUN = "bun",
+  ANGULAR = "angular",
+  HTML5 = "html5",
+  MYSQL = "mysql",
+  ORACLE = "oracle",
   POSTGRES = "postgres",
-  MONGODB = "mongodb",
+  REDIS = "redis",
+  ELASTICSEARCH = "elasticsearch",
+  KAFKA = "kafka",
+  RABBITMQ = "rabbitmq",
+  DOCKER = "docker",
+  JENKINS = "jenkins",
+  MAVEN = "maven",
+  NGINX = "nginx",
   LINUX = "linux",
   GIT = "git",
-  VIM = "vim",
-  DOCKER = "docker",
-  NGINX = "nginx",
-  CLAUDE = "claude",
-  CLOUDFLARE = "cloudflare",
-  GCP = "gcp",
-  AWS = "aws",
-  HOME_ASSISTANT = "homeassistant",
-  PROXMOX = "proxmox",
-  STEAM = "steam",
+  GITHUB = "github",
+  SONARQUBE = "sonarqube",
+  LOGSTASH = "logstash",
+  KIBANA = "kibana",
 }
 export type Skill = {
   id: number;
   name: string;
   label: string;
-  shortDescription: string;
+  shortDescription: L;
   color: string;
   icon: string;
   /** Optional local artwork for the 3D key; falls back to icon. */
@@ -40,313 +42,506 @@ export type Skill = {
   /** Browser KeyboardEvent.code, e.g. KeyJ. Defaults to the displayed key order. */
   shortcut?: string;
 };
+
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+const devicon = (name: string) => `${DEVICON}/${name}/${name}-original.svg`;
+const keyLogo = (name: string) => asset(`/assets/keyboard/logos/${name}.svg`);
+
 export const SKILLS: Record<SkillNames, Skill> = {
-  [SkillNames.JS]: {
+  [SkillNames.JAVA]: {
     id: 1,
+    name: "java",
+    label: "Java",
+    shortDescription: {
+      en: "my main language for 7+ years of back-end work",
+      fr: "mon langage principal depuis plus de 7 ans",
+    },
+    color: "#f89820",
+    icon: devicon("java"),
+    keyboardIcon: keyLogo("java"),
+    keyboardColor: "#e76f00",
+  },
+  [SkillNames.KOTLIN]: {
+    id: 2,
+    name: "kotlin",
+    label: "Kotlin",
+    shortDescription: {
+      en: "concise, null-safe APIs on the JVM",
+      fr: "des API concises et null-safe sur la JVM",
+    },
+    color: "#7f52ff",
+    icon: devicon("kotlin"),
+    keyboardIcon: keyLogo("kotlin"),
+    keyboardColor: "#7f52ff",
+  },
+  [SkillNames.SPRING_BOOT]: {
+    id: 3,
+    name: "springboot",
+    label: "Spring Boot",
+    shortDescription: {
+      en: "micro-services and REST APIs, banking-grade",
+      fr: "micro-services et API REST, niveau bancaire",
+    },
+    color: "#6db33f",
+    icon: devicon("spring"),
+    keyboardIcon: keyLogo("springboot"),
+    keyboardColor: "#5a9e2f",
+  },
+  [SkillNames.JS]: {
+    id: 4,
     name: "js",
     label: "JavaScript",
-    shortDescription: "yeeting code into the DOM since '95, no cap! 💯🚀",
+    shortDescription: {
+      en: "the glue of every web front-end",
+      fr: "la colle de tous les front-ends web",
+    },
     color: "#f0db4f",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/js.svg",
+    icon: devicon("javascript"),
+    keyboardIcon: keyLogo("js"),
     keyboardColor: "#ff9408",
-  },
-  [SkillNames.TS]: {
-    id: 2,
-    name: "ts",
-    label: "TypeScript",
-    shortDescription:
-      "JavaScript's overachieving cousin who's always flexing 💯🔒",
-    color: "#007acc",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/ts.svg",
-    keyboardColor: "#008fd5",
-  },
-  [SkillNames.REACT]: {
-    id: 3,
-    name: "react",
-    label: "React",
-    shortDescription: `"use using" 
-using use = useUsing("use")`,
-    color: "#61dafb",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/react.svg",
-    keyboardColor: "#00cce8",
-  },
-  [SkillNames.NEXTJS]: {
-    id: 4,
-    name: "nextjs",
-    label: "Next.js",
-    shortDescription:
-      "the drama queen of front-end frameworks, and we stan! 👑📜",
-    color: "#fff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/nextjs.svg",
-    keyboardColor: "#333537",
   },
   [SkillNames.VUE]: {
     id: 5,
     name: "vue",
     label: "Vue",
-    shortDescription:
-      "the chill pill for your frontend, it hits different! 🟢😌",
+    shortDescription: {
+      en: "reactive UIs for internal and client apps",
+      fr: "des interfaces réactives pour applis internes et clients",
+    },
     color: "#41b883",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/vue.svg",
+    keyboardIcon: keyLogo("vue"),
     keyboardColor: "#00b880",
   },
-  [SkillNames.EXPO]: {
+  [SkillNames.ANGULAR]: {
     id: 6,
-    name: "expo",
-    label: "Expo",
-    shortDescription: "one codebase, every screen, zero Xcode tears 📱✨",
-    color: "#000020",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/expo.svg",
-    keyboardColor: "#1b1f2e",
+    name: "angular",
+    label: "Angular",
+    shortDescription: {
+      en: "structured front-ends, used on FestiBed",
+      fr: "des front-ends structurés, utilisé sur FestiBed",
+    },
+    color: "#dd0031",
+    icon: devicon("angular"),
+    keyboardIcon: keyLogo("angular"),
+    keyboardColor: "#c3002f",
   },
-  [SkillNames.TAILWIND]: {
+  [SkillNames.HTML5]: {
     id: 7,
-    name: "tailwind",
-    label: "Tailwind",
-    shortDescription: "utility classes hitting different fr fr 🌪️🔥",
-    color: "#38bdf8",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/tailwind.svg",
-    keyboardColor: "#00bfd8",
+    name: "html5",
+    label: "HTML5",
+    shortDescription: {
+      en: "mobile H5 pages and semantic markup",
+      fr: "pages mobiles H5 et balisage sémantique",
+    },
+    color: "#e34f26",
+    icon: devicon("html5"),
+    keyboardIcon: keyLogo("html5"),
+    keyboardColor: "#e34f26",
   },
-  [SkillNames.NODEJS]: {
+  [SkillNames.MYSQL]: {
     id: 8,
-    name: "nodejs",
-    label: "Node.js",
-    shortDescription: "JavaScript said 'sike, I'm backend now', deadass! 🔙🔚",
-    color: "#6cc24a",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/nodejs.svg",
-    keyboardColor: "#00952c",
+    name: "mysql",
+    label: "MySQL",
+    shortDescription: {
+      en: "sharding by database and table for high TPS",
+      fr: "sharding base/table pour un TPS élevé",
+    },
+    color: "#4479a1",
+    icon: devicon("mysql"),
+    keyboardIcon: keyLogo("mysql"),
+    keyboardColor: "#00758f",
   },
-  [SkillNames.EXPRESS]: {
+  [SkillNames.ORACLE]: {
     id: 9,
-    name: "express",
-    label: "Express",
-    shortDescription: "middlewares go dummy hard, no cap! 🚂💨",
-    color: "#fff",
-    icon: "https://cdn.simpleicons.org/express/9CA3AF",
-    keyboardIcon: "/assets/keyboard/logos/express.svg",
-    keyboardColor: "#343638",
-  },
-  [SkillNames.BUN]: {
-    id: 10,
-    name: "bun",
-    label: "Bun",
-    shortDescription: "node but it chugged three energy drinks 🥟⚡",
-    color: "#fbf0df",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bun/bun-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/bun.svg",
-    keyboardColor: "#ec6fa5",
+    name: "oracle",
+    label: "Oracle",
+    shortDescription: {
+      en: "relational modelling for banking data",
+      fr: "modélisation relationnelle de données bancaires",
+    },
+    color: "#f80000",
+    icon: devicon("oracle"),
+    keyboardIcon: keyLogo("oracle"),
+    keyboardColor: "#c74634",
   },
   [SkillNames.POSTGRES]: {
-    id: 11,
+    id: 10,
     name: "postgres",
     label: "PostgreSQL",
-    shortDescription: "SQL but make it fashion, purr 💅🐘",
+    shortDescription: {
+      en: "the open-source relational workhorse",
+      fr: "le cheval de trait relationnel open source",
+    },
     color: "#336791",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/postgres.svg",
+    icon: devicon("postgresql"),
+    keyboardIcon: keyLogo("postgres"),
     keyboardColor: "#146888",
   },
-  [SkillNames.MONGODB]: {
+  [SkillNames.REDIS]: {
+    id: 11,
+    name: "redis",
+    label: "Redis",
+    shortDescription: {
+      en: "caching, stock counters and hot data",
+      fr: "cache, gestion de stock et données chaudes",
+    },
+    color: "#dc382d",
+    icon: devicon("redis"),
+    keyboardIcon: keyLogo("redis"),
+    keyboardColor: "#d82c20",
+  },
+  [SkillNames.ELASTICSEARCH]: {
     id: 12,
-    name: "mongodb",
-    label: "MongoDB",
-    shortDescription: "flexin' with that NoSQL drip, respectfully! 💪🍃",
-    color: "#336791",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/mongodb.svg",
-    keyboardColor: "#00c51b",
+    name: "elasticsearch",
+    label: "Elasticsearch",
+    shortDescription: {
+      en: "full-text search and log analytics",
+      fr: "recherche plein texte et analyse de logs",
+    },
+    color: "#00bfb3",
+    icon: devicon("elasticsearch"),
+    keyboardIcon: keyLogo("elasticsearch"),
+    keyboardColor: "#00a9a5",
+  },
+  [SkillNames.KAFKA]: {
+    id: 13,
+    name: "kafka",
+    label: "Kafka",
+    shortDescription: {
+      en: "event streaming for the matching engine",
+      fr: "streaming d'événements pour le moteur de matching",
+    },
+    color: "#ffffff",
+    icon: devicon("apachekafka"),
+    keyboardIcon: keyLogo("kafka"),
+    keyboardColor: "#231f20",
+  },
+  [SkillNames.RABBITMQ]: {
+    id: 14,
+    name: "rabbitmq",
+    label: "RabbitMQ",
+    shortDescription: {
+      en: "reliable async messaging between services",
+      fr: "messagerie asynchrone fiable entre services",
+    },
+    color: "#ff6600",
+    icon: devicon("rabbitmq"),
+    keyboardIcon: keyLogo("rabbitmq"),
+    keyboardColor: "#ff6600",
+  },
+  [SkillNames.DOCKER]: {
+    id: 15,
+    name: "docker",
+    label: "Docker",
+    shortDescription: {
+      en: "same container from laptop to production",
+      fr: "le même conteneur du poste à la production",
+    },
+    color: "#2496ed",
+    icon: devicon("docker"),
+    keyboardIcon: keyLogo("docker"),
+    keyboardColor: "#009fe8",
+  },
+  [SkillNames.JENKINS]: {
+    id: 16,
+    name: "jenkins",
+    label: "Jenkins",
+    shortDescription: {
+      en: "CI/CD pipelines that build and ship",
+      fr: "des pipelines CI/CD qui construisent et livrent",
+    },
+    color: "#d24939",
+    icon: devicon("jenkins"),
+    keyboardIcon: keyLogo("jenkins"),
+    keyboardColor: "#335061",
+  },
+  [SkillNames.MAVEN]: {
+    id: 17,
+    name: "maven",
+    label: "Maven",
+    shortDescription: {
+      en: "builds and dependencies for Java projects",
+      fr: "builds et dépendances des projets Java",
+    },
+    color: "#c71a36",
+    icon: devicon("maven"),
+    keyboardIcon: keyLogo("maven"),
+    keyboardColor: "#c71a36",
+  },
+  [SkillNames.NGINX]: {
+    id: 18,
+    name: "nginx",
+    label: "Nginx",
+    shortDescription: {
+      en: "reverse proxy and load balancing",
+      fr: "reverse proxy et répartition de charge",
+    },
+    color: "#009639",
+    icon: devicon("nginx"),
+    keyboardIcon: keyLogo("nginx"),
+    keyboardColor: "#00a20b",
   },
   [SkillNames.LINUX]: {
-    id: 13,
+    id: 19,
     name: "linux",
     label: "Linux",
-    shortDescription: "where 'chmod 777' is the ultimate flex 🔓🙌",
-    color: "#fff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/linux.svg",
+    shortDescription: {
+      en: "where all my services run",
+      fr: "là où tournent tous mes services",
+    },
+    color: "#fcc624",
+    icon: devicon("linux"),
+    keyboardIcon: keyLogo("linux"),
     keyboardColor: "#333537",
   },
   [SkillNames.GIT]: {
-    id: 14,
+    id: 20,
     name: "git",
     label: "Git",
-    shortDescription: "the code's personal bodyguard, no cap! 🕵️‍♂️🔄",
+    shortDescription: {
+      en: "branches, reviews and clean history",
+      fr: "branches, revues et historique propre",
+    },
     color: "#f1502f",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/git.svg",
+    icon: devicon("git"),
+    keyboardIcon: keyLogo("git"),
     keyboardColor: "#ff4622",
   },
-  [SkillNames.VIM]: {
-    id: 15,
-    name: "vim",
-    label: "Vim",
-    shortDescription: "exit? In this economy? Ight, imma head out! 🚪🏃",
-    color: "#e34c26",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vim/vim-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/vim.svg",
-    keyboardColor: "#009f18",
-  },
-  [SkillNames.DOCKER]: {
-    id: 16,
-    name: "docker",
-    label: "Docker",
-    shortDescription: "The best containerization! 🐳🔥",
-    color: "#2496ed",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/docker.svg",
-    keyboardColor: "#009fe8",
-  },
-  [SkillNames.NGINX]: {
-    id: 17,
-    name: "nginx",
-    label: "NginX",
-    shortDescription: "reverse proxy go zoom zoom, sheesh! 🚗💨",
-    color: "#008000",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/nginx.svg",
-    keyboardColor: "#00a20b",
-  },
-  [SkillNames.CLAUDE]: {
-    id: 18,
-    name: "claude",
-    label: "Claude",
-    shortDescription: "my pair programmer that never asks for a coffee break 🤖☕",
-    color: "#d97757",
-    icon: "https://cdn.simpleicons.org/claude/D97757",
-    keyboardIcon: "/assets/keyboard/logos/claude.svg",
-    keyboardColor: "#d97757",
-  },
-  [SkillNames.CLOUDFLARE]: {
-    id: 19,
-    name: "cloudflare",
-    label: "Cloudflare",
-    shortDescription: "edge go brrr, my homelab hides behind this orange cloud ☁️🛡️",
-    color: "#f38020",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/cloudflare.svg",
-    keyboardColor: "#f38020",
-  },
-  [SkillNames.GCP]: {
-    id: 20,
-    name: "gcp",
-    label: "Google Cloud",
-    shortDescription:
-      "cloud computing but make it Google vibes, living rent free! ☁️🔥",
-    color: "#4285f4",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/gcp.svg",
-    keyboardColor: "#008fd5",
-  },
-  [SkillNames.AWS]: {
+  [SkillNames.GITHUB]: {
     id: 21,
-    name: "aws",
-    label: "AWS",
-    shortDescription:
-      "always extra, making everything more complicated, period! 🌐👨‍💻",
-    color: "#ff9900",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aws/aws-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/aws.svg",
-    keyboardColor: "#ff9208",
+    name: "github",
+    label: "GitHub",
+    shortDescription: {
+      en: "code hosting and team collaboration",
+      fr: "hébergement du code et travail en équipe",
+    },
+    color: "#ffffff",
+    icon: devicon("github"),
+    keyboardIcon: keyLogo("github"),
+    keyboardColor: "#24292f",
   },
-  [SkillNames.HOME_ASSISTANT]: {
+  [SkillNames.SONARQUBE]: {
     id: 22,
-    name: "homeassistant",
-    label: "Home Assistant",
-    shortDescription: "my house runs on YAML and vibes, lights obey me fr 🏠💡",
-    color: "#18bcf2",
-    icon: "https://cdn.simpleicons.org/homeassistant/18BCF2",
-    keyboardIcon: "/assets/keyboard/logos/homeassistant.svg",
-    keyboardColor: "#03a9f4",
+    name: "sonarqube",
+    label: "SonarQube",
+    shortDescription: {
+      en: "code quality gates on every build",
+      fr: "contrôle qualité du code à chaque build",
+    },
+    color: "#4e9bcd",
+    icon: devicon("sonarqube"),
+    keyboardIcon: keyLogo("sonarqube"),
+    keyboardColor: "#126ed3",
   },
-  [SkillNames.PROXMOX]: {
+  [SkillNames.LOGSTASH]: {
     id: 23,
-    name: "proxmox",
-    label: "Proxmox",
-    shortDescription: "a whole datacenter in my closet, power bill said ouch 🖥️🔥",
-    color: "#e57000",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/proxmox/proxmox-original.svg",
-    keyboardIcon: "/assets/keyboard/logos/proxmox.svg",
-    keyboardColor: "#e57000",
+    name: "logstash",
+    label: "Logstash",
+    shortDescription: {
+      en: "the L in ELK: log collection pipelines",
+      fr: "le L d'ELK : collecte des logs",
+    },
+    color: "#00bfb3",
+    icon: devicon("logstash"),
+    keyboardIcon: keyLogo("logstash"),
+    keyboardColor: "#005571",
   },
-  [SkillNames.STEAM]: {
+  [SkillNames.KIBANA]: {
     id: 24,
-    name: "steam",
-    label: "Steam",
-    shortDescription: "\"just one more match\" at 3am, every night 🎮🌙",
-    color: "#66c0f4",
-    icon: "https://cdn.simpleicons.org/steam/66C0F4",
-    keyboardIcon: "/assets/keyboard/logos/steam.svg",
-    keyboardColor: "#1b2838",
+    name: "kibana",
+    label: "Kibana",
+    shortDescription: {
+      en: "the K in ELK: dashboards over logs",
+      fr: "le K d'ELK : tableaux de bord sur les logs",
+    },
+    color: "#e8478b",
+    icon: devicon("kibana"),
+    keyboardIcon: keyLogo("kibana"),
+    keyboardColor: "#e8478b",
   },
+};
+
+/** "YYYY-MM" or "present". */
+export type MonthStamp = `${number}-${number}` | "present";
+
+const MONTHS: Record<Lang, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+};
+
+export const formatMonth = (stamp: MonthStamp, lang: Lang) => {
+  if (stamp === "present") return lang === "fr" ? "Aujourd'hui" : "Present";
+  const [year, month] = stamp.split("-").map(Number);
+  return `${MONTHS[lang][month - 1]} ${year}`;
 };
 
 export type Experience = {
   id: number;
   // multiple periods = returning stint, avoids a duplicate card
-  periods: { start: string; end: string }[];
-  title: string;
+  periods: { start: MonthStamp; end: MonthStamp }[];
+  title: L;
   company: string;
-  description: string[];
+  location: L;
+  /** Optional one-line note shown under the company. */
+  note?: L;
+  description: L[];
   skills: SkillNames[];
 };
 
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
-    periods: [
-      { start: "Oct 2026", end: "Present" },
-      { start: "Apr 2022", end: "Dec 2024" },
-    ],
-    title: "Freelance Full Stack Developer",
-    company: "Self-employed · Remote",
+    periods: [{ start: "2025-03", end: "2025-06" }],
+    title: {
+      en: "Senior Software Design & Development Engineer",
+      fr: "Ingénieur Senior de Conception et Développement",
+    },
+    company: "Industrial and Commercial Bank of China (ICBC)",
+    location: { en: "Hangzhou, China", fr: "Hangzhou, Chine" },
+    note: {
+      en: "One of the four largest banks in China",
+      fr: "Une des 4 plus grandes banques en Chine",
+    },
     description: [
-      "Leading the build of an audit, tax and secretarial platform for a Malaysian CA firm.",
-      "Shipped 12+ client projects solo, from the first scoping call to deploy and handover.",
-      "Replaced spreadsheet workflows with dashboards, cutting weekly reporting from 6h to 30m.",
-      "Built admin panels and CMSs so non-technical clients could stop emailing me for edits.",
-      "Ran client infra on Docker, Nginx and Cloudflare at 99.9% uptime with nightly backups.",
+      {
+        en: "Designed and developed banking applications and a financing platform for farmers.",
+        fr: "Conception et développement d'applications bancaires et d'une plateforme de financement destinée aux agriculteurs.",
+      },
     ],
-    skills: [
-      SkillNames.NEXTJS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.POSTGRES,
-      SkillNames.TAILWIND,
-      SkillNames.DOCKER,
-      SkillNames.CLOUDFLARE,
-    ],
+    skills: [SkillNames.JAVA, SkillNames.SPRING_BOOT],
   },
   {
     id: 2,
-    periods: [{ start: "Dec 2024", end: "Oct 2026" }],
-    title: "Full Stack Developer",
-    company: "OmniNexus Sdn Bhd · Kuala Lumpur",
+    periods: [{ start: "2023-10", end: "2024-07" }],
+    title: {
+      en: "Senior Software Design & Development Engineer",
+      fr: "Ingénieur Senior de Conception et Développement",
+    },
+    company: "China Merchants Bank",
+    location: { en: "Hangzhou, China", fr: "Hangzhou, Chine" },
     description: [
-      "Built an in-browser image editor from scratch and cancelled a $6k/year SaaS plan.",
-      "Scaled the AI job pipeline to 3k+ tasks a day, with retries keeping failures under 1%.",
-      "Cut image load times by 45% with resized variants, AVIF and smarter CDN caching.",
-      "Rewrote slow database queries, taking key dashboards from 4s to under 600ms.",
-      "Shipped 30+ features end-to-end and set up CI with preview deploys for every PR.",
+      {
+        en: "Designed and developed banking applications and financial platforms, notably for derivative products.",
+        fr: "Conception et développement d'applications bancaires et de plateformes financières, notamment dans le domaine des produits dérivés.",
+      },
+      {
+        en: "Built Java back-end services and integrated components into a distributed architecture.",
+        fr: "Développement de services backend en Java et participation à l'intégration de composants dans une architecture distribuée.",
+      },
     ],
     skills: [
-      SkillNames.NEXTJS,
-      SkillNames.TS,
-      SkillNames.REACT,
-      SkillNames.NODEJS,
-      SkillNames.MONGODB,
-      SkillNames.DOCKER,
-      SkillNames.GCP,
+      SkillNames.JAVA,
+      SkillNames.SPRING_BOOT,
+      SkillNames.MYSQL,
+      SkillNames.REDIS,
+      SkillNames.KAFKA,
     ],
   },
+  {
+    id: 3,
+    periods: [{ start: "2017-08", end: "2023-10" }],
+    title: {
+      en: "Project Manager & Developer",
+      fr: "Chef de projet & Développeur",
+    },
+    company: "Hangzhou Xueneng Technology Co., Ltd.",
+    location: { en: "Hangzhou, China", fr: "Hangzhou, Chine" },
+    description: [
+      {
+        en: "Developed and optimised full-stack web applications.",
+        fr: "Développement et optimisation d'applications web full-stack.",
+      },
+      {
+        en: "Managed projects end to end, from requirements gathering to delivery.",
+        fr: "Gestion de projets, du recueil des besoins à la livraison.",
+      },
+      {
+        en: "Coordinated developers and worked directly with clients.",
+        fr: "Coordination des développeurs et échanges avec les clients.",
+      },
+    ],
+    skills: [
+      SkillNames.JAVA,
+      SkillNames.SPRING_BOOT,
+      SkillNames.VUE,
+      SkillNames.MYSQL,
+      SkillNames.REDIS,
+      SkillNames.RABBITMQ,
+      SkillNames.ELASTICSEARCH,
+    ],
+  },
+  {
+    id: 4,
+    periods: [{ start: "2017-02", end: "2017-08" }],
+    title: {
+      en: "Software Engineer (internship)",
+      fr: "Ingénieur Logiciel (stage)",
+    },
+    company: "Hangzhou Buchang Technology Co., Ltd.",
+    location: { en: "Hangzhou, China", fr: "Hangzhou, Chine" },
+    description: [
+      {
+        en: "Developed university–industry cooperation projects.",
+        fr: "Développement de projets de coopération université-entreprise.",
+      },
+    ],
+    skills: [SkillNames.JAVA, SkillNames.JS],
+  },
+];
+
+export type Education = {
+  id: number;
+  start: MonthStamp;
+  end: MonthStamp;
+  degree: L;
+  school: L;
+  location: L;
+};
+
+export const EDUCATION: Education[] = [
+  {
+    id: 1,
+    start: "2026-09",
+    end: "present",
+    degree: {
+      en: "Master's degree in MIAGE (Information Systems & Business Computing)",
+      fr: "Master MIAGE",
+    },
+    school: { en: "Université Grenoble Alpes", fr: "Université Grenoble Alpes" },
+    location: { en: "Grenoble, France", fr: "Grenoble, France" },
+  },
+  {
+    id: 2,
+    start: "2025-09",
+    end: "2026-06",
+    degree: {
+      en: "Intensive French language programme",
+      fr: "Formation intensive d'apprentissage du français",
+    },
+    school: { en: "Université de Lorraine", fr: "Université de Lorraine" },
+    location: { en: "Metz, France", fr: "Metz, France" },
+  },
+  {
+    id: 3,
+    start: "2013-09",
+    end: "2017-06",
+    degree: {
+      en: "Bachelor's degree in Computer Science",
+      fr: "Licence en Informatique",
+    },
+    school: {
+      en: "Zhejiang University of Science and Technology",
+      fr: "Université de Science et Technologie de Zhejiang",
+    },
+    location: { en: "Hangzhou, China", fr: "Hangzhou, Chine" },
+  },
+];
+
+export const LANGUAGES: { name: L; level: L }[] = [
+  { name: { en: "French", fr: "Français" }, level: { en: "Fluent", fr: "Courant" } },
+  { name: { en: "English", fr: "Anglais" }, level: { en: "Fluent", fr: "Courant" } },
+  { name: { en: "Chinese", fr: "Chinois" }, level: { en: "Native", fr: "Langue maternelle" } },
 ];
 
 export const themeDisclaimers = {
