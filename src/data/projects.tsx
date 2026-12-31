@@ -7,6 +7,7 @@ import { FaJava } from "react-icons/fa";
 import {
   SiAngular,
   SiApache,
+  SiApachemaven,
   SiApachekafka,
   SiElasticsearch,
   SiGithub,
@@ -16,6 +17,7 @@ import {
   SiRabbitmq,
   SiRedis,
   SiSonarqube,
+  SiSpring,
   SiSpringboot,
 } from "react-icons/si";
 
@@ -57,6 +59,10 @@ const PROJECT_SKILLS = {
   zookeeper: textMark("ZooKeeper", "ZK"),
   mybatis: textMark("MyBatis / MyBatis-Plus", "MB"),
   ecloud: textMark("eCloud", "eC"),
+  springAi: brand("Spring AI", SiSpring),
+  googleAdk: textMark("Google ADK", "ADK"),
+  mcp: textMark("MCP", "MCP"),
+  maven: brand("Maven", SiApachemaven),
 };
 
 export type Project = {
@@ -65,7 +71,8 @@ export type Project = {
   title: string;
   /** Card artwork; any aspect ratio (tall pages pan on hover). */
   src: string;
-  period: L;
+  /** Omit when the project has no stated dates. */
+  period?: L;
   role: L;
   skills: { frontend: Skill[]; backend: Skill[] };
   content: (t: (text: L) => string) => ReactNode;
@@ -84,10 +91,10 @@ const Section = ({ title, items }: { title: string; items: string[] }) => (
   </>
 );
 
-const Meta = ({ period, role, stack }: { period: string; role: string; stack: string }) => (
+const Meta = ({ period, role, stack }: { period?: string; role: string; stack: string }) => (
   <div className="font-mono text-sm text-muted-foreground space-y-1 mb-6">
     <p>{role}</p>
-    <p>{period}</p>
+    {period && <p>{period}</p>}
     <p>{stack}</p>
   </div>
 );
@@ -125,7 +132,7 @@ const projects: Project[] = [
           </TypographyP>
           <Meta
             role={t(this.role)}
-            period={t(this.period)}
+            period={this.period && t(this.period)}
             stack={`${t(STACK)} Angular, Kotlin, Spring Boot, Oracle, Sonar, eCloud, GitHub`}
           />
           <TypographyP className="font-mono">
@@ -152,6 +159,68 @@ const projects: Project[] = [
               t({
                 en: "Built the platform's pages and interactions in Angular, then integrated the back-end APIs.",
                 fr: "Développement des pages et des interactions de la plateforme avec Angular, puis intégration des API back-end.",
+              }),
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    id: "ai-agent-scaffold",
+    category: { en: "AI agents · learning project", fr: "Agents IA · projet d'apprentissage" },
+    title: "AI Agent Scaffold",
+    src: asset("/assets/projects-screenshots/ai-agent-scaffold/cover.svg"),
+    role: {
+      en: "Learning project (guided course)",
+      fr: "Projet d'apprentissage (formation guidée)",
+    },
+    skills: {
+      frontend: [],
+      backend: [
+        PROJECT_SKILLS.java,
+        PROJECT_SKILLS.springBoot,
+        PROJECT_SKILLS.springAi,
+        PROJECT_SKILLS.googleAdk,
+        PROJECT_SKILLS.mcp,
+        PROJECT_SKILLS.maven,
+      ],
+    },
+    content(t) {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            {t({
+              en: "From Java back-end to AI agent development.",
+              fr: "Du back-end Java au développement d'agents IA.",
+            })}
+          </TypographyP>
+          <Meta
+            role={t(this.role)}
+            stack={`${t(STACK)} Java 17, Spring Boot, Spring AI, Google ADK, MCP`}
+          />
+          <Section
+            title={t(MISSIONS)}
+            items={[
+              t({
+                en: "Built an engine for AI agents configured in YAML, so new agents can be added without changing the Java code; agents are assembled at startup and registered dynamically as Spring beans.",
+                fr: "Développement d'un moteur d'agents IA configurables en YAML, permettant d'ajouter de nouveaux agents sans modifier le code Java, avec assemblage au démarrage et enregistrement dynamique des beans Spring.",
+              }),
+              t({
+                en: "Implemented three types of multi-agent workflow (sequential, parallel and iterative), with a configurable limit on the number of iterations. Use cases cover code generation, review and refactoring.",
+                fr: "Mise en place de trois types de workflows multi-agents (séquentiel, parallèle et itératif), avec une limite configurable du nombre d'itérations. Cas d'usage autour de la génération, de la revue et de la refactorisation de code.",
+              }),
+              t({
+                en: "Integrated external tools through MCP using the Strategy and Factory patterns, and added reusable Agent Skills.",
+                fr: "Intégration d'outils externes via MCP avec les patterns Strategy et Factory, et ajout de compétences réutilisables (Agent Skills).",
+              }),
+              t({
+                en: "Developed REST APIs for session management and streaming chat, with a web interface and execution logging through ADK plugins.",
+                fr: "Développement d'API REST pour la gestion des sessions et le chat en streaming, avec une interface web et la journalisation des exécutions via les plugins ADK.",
+              }),
+              t({
+                en: "Created a Maven archetype to generate new applications from this architecture.",
+                fr: "Création d'un archétype Maven pour générer de nouvelles applications à partir de cette architecture.",
               }),
             ]}
           />
@@ -188,7 +257,7 @@ const projects: Project[] = [
           </TypographyP>
           <Meta
             role={t(this.role)}
-            period={t(this.period)}
+            period={this.period && t(this.period)}
             stack={`${t(STACK)} Spring Boot, MySQL, Redis, MyBatis-Plus, Kafka`}
           />
           <TypographyP className="font-mono">
@@ -254,7 +323,7 @@ const projects: Project[] = [
           </TypographyP>
           <Meta
             role={t(this.role)}
-            period={t(this.period)}
+            period={this.period && t(this.period)}
             stack={`${t(STACK)} Spring Boot, MyBatis, Dubbo, RabbitMQ, MySQL, Redis, Elasticsearch, ZooKeeper`}
           />
           <TypographyP className="font-mono">

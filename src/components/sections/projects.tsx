@@ -25,7 +25,7 @@ const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
       <SectionHeader id="projects" title={t({ en: "Projects", fr: "Projets réalisés" })} />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}

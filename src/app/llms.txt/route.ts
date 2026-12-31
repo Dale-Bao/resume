@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export function GET() {
   const projectLines = projects.map((p) => {
     const source = p.github ? ` (source: ${p.github})` : "";
-    return `- ${p.title}: ${p.category.en}, ${p.period.en}${source}`;
+    return `- ${p.title}: ${p.category.en}${p.period ? `, ${p.period.en}` : ""}${source}`;
   });
 
   const experience = EXPERIENCE.flatMap((e) => [
